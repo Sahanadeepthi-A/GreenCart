@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ 
+<!-- Page title -->
+  <title>GreenCart - Online Nursery</title>
+
+  <!-- Font Awesome icons -->  
+<title>GreenCart - Online Nursery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+ /* Body background image and text color */
+    body {
+      background: url('background.jpeg') no-repeat center/cover;
+      color: #2c3e50;
+    }
+
+    header {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      color: #27ae60;
+      font-size: 2rem;
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      color: #14532d;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #2c3e50;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 50px 30px;
+    }
+
+    .category-card {
+      background-color: #ffffffee;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .category-card i {
+      font-size: 2.5rem;
+      color: #27ae60;
+      margin-bottom: 10px;
+    }
+
+    .category-card h3 {
+      font-size: 1.5rem;
+      color: #14532d;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top navigation header -->
+  <header>
+    <h1><i class="fa-solid fa-seedling"></i>GreenCart</h1>
+    <nav>
+  <a href="index.html"> </a>
+  <a href="products.php">Shop</a>
+  <a href="login-register.html">Login/Register</a>
+</nav>
+  </header>
+  <section class="hero" data-aos="fade-down">
+    <h2>Welcome to GreenCart</h2>
+    <p>Your one-stop online nursery for plants, seeds, fertilizers & more. Bring nature home effortlessly!</p>
+  </section>
+
+  <section class="categories">
+    <div class="category-card" data-aos="fade-up">
+      <i class="fas fa-seedling"></i>
+      <h3>Plants</h3>
+    </div>
+    <div class="category-card" data-aos="fade-up" data-aos-delay="100">
+      <i class="fas fa-leaf"></i>
+      <h3>Seeds</h3>
+    </div>
+    <div class="category-card" data-aos="fade-up" data-aos-delay="200">
+      <i class="fas fa-flask"></i>
+      <h3>Fertilizers</h3>
+    </div>
+  </section>
+
+  <footer style="
+          position:static;
+    background-color:  #14532d;
+    color: white;
+    padding: 20px 30px 10px;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.15);
+    margin-top: 40px;
+">
+
+  <!-- Main Contact & Map Section -->
+  <div style="
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+  " class="footer-main">
+
+    <!-- Contact  -->
+    <div style="flex: 1; min-width: 200px;" class="footer-contact">
+      <section id="contact" style="padding: 0; margin: 0;">
+        <h2 style="color: white; font-size: 2rem; margin-bottom: 10px;">Contact Us</h2>
+        <p style="font-size: 1.1rem; font-weight: 300; color:white; margin-bottom: 10px;">
+            Have questions about plants or orders? We'd love to hear from you!
+        </p>
+        <br>
+          DEPPAJE Farms & Nursery <br><br> Bantra Village, Mardala Post, Kadaba Tq., D.K. -574230<br><br>
+          Phone: +91 9741350647  |  9481919493<br><br>
+          Email: deppaje.nursery@gmail.com
+      </section>
+    </div>
+
+    <!-- Google Map -->
+    <div style="flex: 1; min-width: 450px; max-width: 700px;" class="footer-map">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11007.022037725512!2d75.50375192574492!3d12.741453478453566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba4e9d205f4431d%3A0xc0f1067fa4570ee4!2sDeppaje%20Farm%20And%20Nursery!5e0!3m2!1sen!2sin!4v1747307270801!5m2!1sen!2sin" 
+        width="100%" 
+        height="300" 
+        style="border:0; border-radius: 8px;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div> 
+    
+<div style="text-align: center; margin-top: 6px;">
+    <p style="margin-top: 15px; font-size: 15px; font-weight: 600; color: white">&copy; 2025 GreenCart. All rights reserved.</p>
+  </div>
+  <h3 style="font-size: 11px; text-align: center;color: white; margin: 6px 0px 6px 0px;">Developers</h3>
+  <p style="font-size: 11px; text-align: center;color: white;">WE ARE HAPPY TO HELP YOU</p>
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; font-size: 11px; font-weight: 300; color: white">
+      <div>
+        Prapthi Rai P | 📞 +91 72XXXXXX27 | 📧 raixxxxxxx3@gmail.com<br>
+        Sahanadeepthi A | 📞 +91 81XXXXXX23 | 📧 sahxxxxxxxxia@gmail.com
+      </div>
+    </div>
+  <style>
+    @media (max-width: 768px) {
+      .footer-main {
+        flex-direction: column;
+        align-items: center;
+      }
+      .footer-contact, .footer-map {
+        min-width: auto !important;
+        max-width: 100% !important;
+      }
+      .footer-contact {
+        margin-bottom: 20px;
+        text-align: center;
+      }
+    }
+  </style>
+</footer>
+</body>
+</html>

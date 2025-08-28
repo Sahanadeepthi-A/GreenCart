@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GreenCart Admin Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body {
+      background: url('background.jpeg') no-repeat center/cover;
+      margin: 0;
+      color: #f0fdf4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .navbar h1 {
+      color: #27ae60;
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+  /* Main dashboard container */
+  .dashboard-container {
+    background: #ffffffee;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  .dashboard-container h1 {
+    font-size: 2.5rem;
+    color: #14532d;
+    margin-bottom: 20px;
+  }
+
+  /* Dashboard grid layout */
+  .dashboard-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .dashboard-buttons a {
+    background: #e0f7ec;
+    color: #14532d;
+    text-decoration: none;
+    padding: 20px;
+    border-radius: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dashboard-buttons a i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #27ae60;
+  }
+
+  .dashboard-buttons a:hover {
+    background: #27ae60;
+    color: white;
+    transform: translateY(-5px);
+  }
+
+  .dashboard-buttons a:hover i {
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navbar -->
+<div class="navbar">
+  <h1><i class="fa-solid fa-seedling"></i>GreenCart</h1>
+</div>
+
+<!-- Admin Dashboard Card -->
+<div class="dashboard-container">
+  <h1>Welcome back, Admin!</h1>
+
+  <!-- Dashboard grid buttons -->
+  <div class="dashboard-buttons">
+    <a href="admin-profile.php"><i class="fas fa-user"></i> Profile</a>
+    <a href="manage-products.php"><i class="fas fa-box"></i> Products</a>
+    <a href="manage-orders.php"><i class="fas fa-shopping-cart"></i> Orders</a>
+    <a href="view-customers.php"><i class="fas fa-users"></i> Customers</a>
+    <a href="inventory.php"><i class="fas fa-warehouse"></i> Inventory</a>
+    <a href="sales-reports.php"><i class="fas fa-chart-line"></i> Reports</a>
+    <a href="manage-payments.php"><i class="fas fa-money-bill-wave"></i> Payments</a>
+    <a href="logout.php"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</div>
+
+<!-- success message after login -->
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('login') === 'success') {
+    alert("Admin login successful!");
+  }
+</script>
+
+<!-- Fixed Footer -->
+<footer style="
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #14532d;
+  color: white;
+  text-align: center;
+  padding: 12px 0;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.15);
+  z-index: 1000;">
+  &copy; 2025 GreenCart. All rights reserved.
+</footer>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Title of the page -->
+  <title>GreenCart - Login/Register</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { 
+margin: 0; 
+padding: 0; 
+box-sizing: border-box;
+ }
+    body { 
+      background: url('background.jpeg') no-repeat center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container { 
+      background: #ffffffee;
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .user-toggle,
+    .form-toggle { 
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .user-toggle button, .form-toggle button {
+      flex: 1;
+      padding: 10px;
+      font-weight: bold;
+      border: none;
+      background: #e0f7ec;
+      cursor: pointer;
+      border-radius: 8px;
+      margin: 0 5px;
+      color: #14532d; 
+    }
+    .user-toggle button.active,
+    .form-toggle button.active {
+      background: #27ae60;
+      color: white; 
+    }
+    form {
+      display: none;
+      flex-direction: column;
+    }
+    form.active {
+      display: flex; 
+    }
+    input { 
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button.submit-btn {
+      background: #27ae60;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold; 
+    }
+    h2 { 
+      text-align: center;
+      margin-bottom: 20px;
+      color: #14532d;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+   <!-- Toggle between Admin and Customer -->
+  <div class="user-toggle">
+    <button id="adminBtn" class="active">Admin</button>
+    <button id="customerBtn">Customer</button>
+  </div>
+
+  <!-- Customer Forms -->
+  <div id="customerSection" style="display: none;">
+    <!-- Toggle between Register and Login -->
+    <div class="form-toggle">
+      <button id="custRegisterBtn" class="active">Register</button>
+      <button id="custLoginBtn">Login</button>
+    </div>
+
+    <!-- Customer Login Form -->
+    <form id="custLoginForm" action="customer-login.php" method="POST">
+      <h2>Customer Login</h2>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button class="submit-btn" type="submit">Login</button>
+    </form>
+
+    <!-- Customer Register Form -->
+    <form id="custRegisterForm" class="active" action="customer-register.php" method="POST">
+      <h2>Customer Register</h2>
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="address" placeholder="Address" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button class="submit-btn" type="submit">Register</button>
+    </form>
+  </div>
+
+  <!-- Admin Login Section -->
+  <div id="adminSection">
+    <form action="admin-login.php" method="POST" class="active">
+      <h2>Admin Login</h2>
+      <input type="number" name="admin_id" placeholder="Admin ID" required>
+      <input type="text" name="user_name" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Admin Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button class="submit-btn" type="submit">Login</button>
+    </form>
+  </div>
+
+</div>
+
+<!-- Toggle logic using JavaScript -->
+<script>
+  // Element references
+  const customerBtn = document.getElementById('customerBtn');
+  const adminBtn = document.getElementById('adminBtn');
+  const customerSection = document.getElementById('customerSection');
+  const adminSection = document.getElementById('adminSection');
+
+  const custLoginBtn = document.getElementById('custLoginBtn');
+  const custRegisterBtn = document.getElementById('custRegisterBtn');
+  const custLoginForm = document.getElementById('custLoginForm');
+  const custRegisterForm = document.getElementById('custRegisterForm');
+
+  // Default view: Admin
+  customerSection.style.display = 'none';
+  adminSection.style.display = 'block';
+  customerBtn.classList.remove('active');
+  adminBtn.classList.add('active');
+
+  // Switch to Customer section
+  customerBtn.addEventListener('click', () => {
+    customerBtn.classList.add('active');
+    adminBtn.classList.remove('active');
+    customerSection.style.display = 'block';
+    adminSection.style.display = 'none';
+    custRegisterBtn.classList.add('active');
+    custLoginBtn.classList.remove('active');
+    custRegisterForm.classList.add('active');
+    custLoginForm.classList.remove('active');
+  });
+
+  // Switch to Admin section
+  adminBtn.addEventListener('click', () => {
+    adminBtn.classList.add('active');
+    customerBtn.classList.remove('active');
+    customerSection.style.display = 'none';
+    adminSection.style.display = 'block';
+  });
+
+  // Switch to Customer Login form
+  custLoginBtn.addEventListener('click', () => {
+    custLoginBtn.classList.add('active');
+    custRegisterBtn.classList.remove('active');
+    custLoginForm.classList.add('active');
+    custRegisterForm.classList.remove('active');
+  });
+
+  // Switch to Customer Register form
+  custRegisterBtn.addEventListener('click', () => {
+    custRegisterBtn.classList.add('active');
+    custLoginBtn.classList.remove('active');
+    custRegisterForm.classList.add('active');
+    custLoginForm.classList.remove('active');
+  });
+</script>
+
+<!-- Alert message after registration or login using URL parameters -->
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('registered') === 'success') {
+    alert("Registered successfully! Please log in.");
+  }
+  if (urlParams.get('login') === 'success') {
+    alert("Login successful!");
+  }
+</script>
+
+<!-- Fixed footer at the bottom of the page -->
+<footer style="
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #14532d;
+  color: white;
+  text-align: center;
+  padding: 12px 0;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.15);
+  z-index: 1000;
+">
+  &copy; 2025 GreenCart. All rights reserved.
+</footer>
+
+</body>
+</html>
